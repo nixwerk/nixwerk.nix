@@ -1,4 +1,4 @@
-# holgern-pkgs.nix
+# nixwerk.nix
 
 <!-- BEGIN GENERATED PACKAGE DOCS -->
 
@@ -10,7 +10,7 @@
 - **Source**: source
 - **License**: MIT
 - **Homepage**: https://github.com/holgern/codecrate
-- **Usage**: `nix run github:holgern/holgern-pkgs.nix#codecrate -- --help`
+- **Usage**: `nix run github:nixwerk/nixwerk.nix#codecrate -- --help`
 - **Nix**: [packages/codecrate/package.nix](packages/codecrate/package.nix)
 
 </details>
@@ -20,7 +20,7 @@
 - **Source**: source
 - **License**: MIT
 - **Homepage**: https://github.com/holgern/toktrail
-- **Usage**: `nix run github:holgern/holgern-pkgs.nix#toktrail -- --help`
+- **Usage**: `nix run github:nixwerk/nixwerk.nix#toktrail -- --help`
 - **Nix**: [packages/toktrail/package.nix](packages/toktrail/package.nix)
 
 </details>
@@ -28,7 +28,7 @@
 
 ### Using Overlay
 
-Alternatively, use an overlay to access packages under the `holgern-pkgs`
+Alternatively, use an overlay to access packages under the `nixwerk`
 namespace. Two are provided:
 
 - `overlays.default` exposes `packages.${system}` as-is. Packages are built
@@ -44,18 +44,18 @@ namespace. Two are provided:
 {
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
-    holgern-pkgs.url = "github:holgern/holgern-pkgs.nix";
+    nixwerk.url = "github:nixwerk/nixwerk.nix";
   };
 
-  outputs = { nixpkgs, holgern-pkgs, ... }: {
+  outputs = { nixpkgs, nixwerk, ... }: {
     # NixOS / nix-darwin configuration
     nixosConfigurations.myhost = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
       modules = [{
-        nixpkgs.overlays = [ holgern-pkgs.overlays.default ];
+        nixpkgs.overlays = [ nixwerk.overlays.default ];
         environment.systemPackages = [
-          pkgs.holgern-pkgs.taskledger
-          pkgs.holgern-pkgs.archledger
+          pkgs.nixwerk.taskledger
+          pkgs.nixwerk.archledger
         ];
       }];
     };
@@ -68,7 +68,7 @@ namespace. Two are provided:
 Browse all available tools with the interactive launcher:
 
 ```bash
-nix run github:holgern/holgern-pkgs.nix
+nix run github:nixwerk/nixwerk.nix
 ```
 
 This opens an fzf picker listing every package with its description.
