@@ -6,12 +6,12 @@
 
 python3Packages.buildPythonApplication rec {
   pname = "vaultconfig";
-  version = "0.3.2";
+  version = "0.4.3";
   pyproject = true;
 
   src = fetchPypi {
     inherit pname version;
-    hash = "sha256-4Qwgh1vsxEl95Ucb4Wn58047F7b16nmEaHnAF4X/W48=";
+    hash = "sha256-YYfS9kxB+JdlPWCCkVVsRNkvzoZ0Ml9h9IUfa766u7U=";
   };
 
   nativeBuildInputs = with python3Packages; [
